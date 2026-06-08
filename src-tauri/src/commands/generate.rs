@@ -41,6 +41,7 @@ pub async fn start_generation(
     state: State<'_, AppState>,
     prompt: String,
     model: String,
+    attachments: Option<Vec<String>>,
 ) -> Result<String, LovartError> {
     let client = get_client(&app)?;
 
@@ -66,7 +67,7 @@ pub async fn start_generation(
     let req = ChatRequest {
         prompt: prompt.clone(),
         project_id,
-        attachments: None,
+        attachments,
         prefer_models: prefer,
         include_tools: None,
         exclude_tools: None,

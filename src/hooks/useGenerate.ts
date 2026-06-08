@@ -14,7 +14,7 @@ export function useGenerate() {
   const [resultText, setResultText] = useState("");
   const [error, setError] = useState("");
 
-  const generate = useCallback(async (prompt: string, model: string) => {
+  const generate = useCallback(async (prompt: string, model: string, attachments?: string[]) => {
     setState("generating");
     setArtifacts([]);
     setResultText("");
@@ -49,7 +49,7 @@ export function useGenerate() {
     });
 
     try {
-      const tid = await startGeneration(prompt, model);
+      const tid = await startGeneration(prompt, model, attachments);
       setThreadId(tid);
     } catch (e: any) {
       setError(e.toString());

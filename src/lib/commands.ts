@@ -9,8 +9,8 @@ export function loadCredentials(): Promise<Credentials> {
   return invoke("load_credentials");
 }
 
-export function startGeneration(prompt: string, model: string): Promise<string> {
-  return invoke("start_generation", { prompt, model });
+export function startGeneration(prompt: string, model: string, attachments?: string[] | null): Promise<string> {
+  return invoke("start_generation", { prompt, model, attachments: attachments ?? null });
 }
 
 export function confirmGeneration(threadId: string): Promise<void> {
